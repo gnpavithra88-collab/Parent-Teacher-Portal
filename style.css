@@ -1,0 +1,40 @@
+:root { --pink:#EC4899; --deep:#9D174D; --soft:#FCE7F3; --bg:#FFFFFF; --card:#FFFFFF; --text:#3B1528; }
+body.dark { --bg:#1F1019; --card:#2D1825; --soft:#4A2339; --text:#FCE7F3; --deep:#F9A8D4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Nunito,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+h1,h2,.brand { font-family:Fredoka,sans-serif; color:var(--deep); }
+h1 { margin-bottom:1rem; }
+h2 { font-size:1.2rem; margin:1.5rem 0 .6rem; }
+
+header { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; padding:.8rem 1.2rem; background:var(--soft); border-bottom:4px solid var(--pink); position:sticky; top:0; }
+.brand { text-decoration:none; font-size:1.2rem; margin-right:auto; }
+nav { display:flex; flex-wrap:wrap; gap:.3rem; order:3; width:100%; }
+nav a { color:var(--text); text-decoration:none; padding:.3rem .8rem; border-radius:99px; }
+nav a:hover, nav a.active { background:var(--pink); color:#fff; }
+#menuBtn { display:none; }
+
+main { max-width:1000px; margin:auto; padding:1.5rem 1rem; min-height:75vh; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+.stat { background:var(--soft); border-radius:18px 18px 18px 4px; padding:1rem; }
+.stat b { display:block; font:600 1.8rem Fredoka,sans-serif; color:var(--deep); }
+
+form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.7rem; background:var(--card); border:2px solid var(--soft); border-radius:14px; padding:1rem; }
+input,select,textarea { width:100%; padding:.6rem; border:1px solid var(--pink); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; }
+button { background:var(--pink); color:#fff; border:0; border-radius:8px; padding:.55rem 1rem; font:700 .95rem Nunito,sans-serif; cursor:pointer; }
+button:hover { filter:brightness(1.1); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--deep); outline-offset:2px; }
+
+.table { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:var(--card); }
+th,td { text-align:left; padding:.6rem; border-bottom:1px solid var(--soft); }
+th { background:var(--soft); }
+
+#toast { position:fixed; bottom:1rem; right:1rem; background:var(--deep); color:var(--bg); padding:.7rem 1rem; border-radius:10px; display:none; }
+#toast.show { display:block; }
+footer { text-align:center; padding:1rem; background:var(--soft); font-size:.85rem; }
+
+@media (max-width:700px) {
+  #menuBtn { display:block; }
+  nav { display:none; flex-direction:column; }
+  nav.open { display:flex; }
+}
